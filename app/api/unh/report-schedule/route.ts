@@ -1,3 +1,4 @@
+import { UNH_ENABLED } from "@/lib/schools";
 import { NextRequest, NextResponse } from "next/server";
 import { rateLimit, tooLarge } from "@/lib/rate-limit";
 import redis from "@/lib/redis";
@@ -6,6 +7,7 @@ import { nanoid } from "nanoid";
 const REPORT_TTL = 60 * 60 * 24 * 180; // 180 days
 
 export async function POST(req: NextRequest) {
+  if (!UNH_ENABLED) return NextResponse.json({ error: "Not found" }, { status: 404 });
   const big = tooLarge(req, 307200);
   if (big) return big;
   const limited = await rateLimit(req, "report");

@@ -1,9 +1,11 @@
+import { UNH_ENABLED } from "@/lib/schools";
 import { NextRequest, NextResponse } from "next/server";
 import { rateLimit, tooLarge, MAX_AUDIT_CHARS } from "@/lib/rate-limit";
 import { redactAudit } from "@/lib/audit-redact";
 import { parseUnhAudit } from "@/lib/unh-audit-parser";
 
 export async function POST(req: NextRequest) {
+  if (!UNH_ENABLED) return NextResponse.json({ error: "Not found" }, { status: 404 });
   const big = tooLarge(req, 5242880);
   if (big) return big;
   const limited = await rateLimit(req, "audit");

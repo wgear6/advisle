@@ -101,37 +101,13 @@ export default function LandingPage() {
           </p>
         </div>
 
-        {/* School selector */}
-        <div className="fade-up" style={{ display: "flex", gap: 18, justifyContent: "center", flexWrap: "wrap", position: "relative", animationDelay: "0.1s" }}>
-          <a href="/scheduler" style={{ textDecoration: "none" }}>
-            <div className="adv-card" style={{
-              background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.14)",
-              borderRadius: radius.lg, padding: "28px 40px", cursor: "pointer", minWidth: 210,
-              backdropFilter: "blur(8px)",
-            }}>
-              <div style={{ width: 10, height: 10, borderRadius: "50%", background: "#34d399", margin: "0 auto 14px", boxShadow: "0 0 0 4px rgba(52,211,153,0.15)" }} />
-              <div style={{ fontWeight: 650, fontSize: 19, color: "#fff", marginBottom: 4, letterSpacing: "-0.2px" }}>UVM</div>
-              <div style={{ fontSize: 13, opacity: 0.6, color: "#fff" }}>University of Vermont</div>
-              <div style={{ marginTop: 18, display: "inline-block", padding: "9px 22px", background: colors.accent, color: colors.ink, borderRadius: radius.pill, fontWeight: 650, fontSize: 14 }}>
-                Build My Schedule →
-              </div>
-            </div>
+        <div className="fade-up" style={{ position: "relative", animationDelay: "0.1s" }}>
+          <a href="/scheduler" className="adv-btn" style={{ display: "inline-block", padding: "16px 36px", background: colors.accent, color: colors.ink, borderRadius: radius.pill, fontWeight: 700, fontSize: 16, textDecoration: "none", boxShadow: shadow.md }}>
+            Build My Schedule →
           </a>
-
-          <a href="/unh" style={{ textDecoration: "none" }}>
-            <div className="adv-card" style={{
-              background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.14)",
-              borderRadius: radius.lg, padding: "28px 40px", cursor: "pointer", minWidth: 210,
-              backdropFilter: "blur(8px)",
-            }}>
-              <div style={{ width: 10, height: 10, borderRadius: "50%", background: "#60a5fa", margin: "0 auto 14px", boxShadow: "0 0 0 4px rgba(96,165,250,0.15)" }} />
-              <div style={{ fontWeight: 650, fontSize: 19, color: "#fff", marginBottom: 4, letterSpacing: "-0.2px" }}>UNH</div>
-              <div style={{ fontSize: 13, opacity: 0.6, color: "#fff" }}>University of New Hampshire</div>
-              <div style={{ marginTop: 18, display: "inline-block", padding: "9px 22px", background: colors.unhAccent, color: colors.unh, borderRadius: radius.pill, fontWeight: 650, fontSize: 14 }}>
-                Build My Schedule →
-              </div>
-            </div>
-          </a>
+          <p style={{ margin: "22px auto 0", maxWidth: 520, fontSize: 14, lineHeight: 1.55, color: "rgba(255,255,255,0.8)" }}>
+            Your name, student ID and GPA are removed before AI reads your audit.
+          </p>
         </div>
 
         {/* More tools */}
@@ -233,10 +209,7 @@ export default function LandingPage() {
 
         <div style={{ textAlign: "center", marginTop: 32, display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
           <a href="/scheduler" className="adv-btn" style={{ display: "inline-block", padding: "13px 30px", background: colors.accent, color: colors.ink, borderRadius: radius.pill, fontWeight: 700, fontSize: 15, textDecoration: "none", boxShadow: shadow.md }}>
-            UVM →
-          </a>
-          <a href="/unh" className="adv-btn" style={{ display: "inline-block", padding: "13px 30px", background: colors.unh, color: "#fff", borderRadius: radius.pill, fontWeight: 700, fontSize: 15, textDecoration: "none", boxShadow: shadow.md }}>
-            UNH →
+            Build My Schedule →
           </a>
         </div>
       </section>
@@ -325,10 +298,7 @@ export default function LandingPage() {
         <p style={{ margin: "0 0 30px", fontSize: 15, color: colors.textMuted }}>Takes about 60 seconds.</p>
         <div style={{ display: "flex", gap: 12, justifyContent: "center", flexWrap: "wrap" }}>
           <a href="/scheduler" className="adv-btn" style={{ display: "inline-block", padding: "15px 34px", background: colors.ink, color: "#fff", borderRadius: radius.pill, fontWeight: 650, fontSize: 15, textDecoration: "none", boxShadow: shadow.glow }}>
-            UVM →
-          </a>
-          <a href="/unh" className="adv-btn" style={{ display: "inline-block", padding: "15px 34px", background: colors.unh, color: "#fff", borderRadius: radius.pill, fontWeight: 650, fontSize: 15, textDecoration: "none", boxShadow: shadow.md }}>
-            UNH →
+            Build My Schedule →
           </a>
         </div>
       </section>

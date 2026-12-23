@@ -95,7 +95,7 @@ function checkQuality(data: ParsedAudit): { ok: boolean; reason?: string } {
   }
   const badCourse = data.remaining_courses.find((c) => !c.subject || !c.number);
   if (badCourse) {
-    return { ok: false, reason: `course missing subject/number: ${JSON.stringify(badCourse)}` };
+    return { ok: false, reason: "course missing subject/number" };
   }
   // If the audit has no completed AND no in-progress courses it's almost certainly
   // a partial parse (every real student has at least some course history).
@@ -129,7 +129,8 @@ async function callModel(
   try {
     json = JSON.parse(cleaned);
   } catch {
-    throw new Error(`Model returned non-JSON: ${cleaned.slice(0, 200)}`);
+    // Don't include the reply itself: this message gets logged
+    throw new Error(`Model returned non-JSON (${cleaned.length} chars)`);
   }
 
   const data = ParsedAuditSchema.parse(json); // throws ZodError if invalid

@@ -1,3 +1,4 @@
+import { UNH_ENABLED } from "@/lib/schools";
 import { NextRequest, NextResponse } from "next/server";
 import { rateLimit, tooLarge } from "@/lib/rate-limit";
 import OpenAI from "openai";
@@ -485,6 +486,7 @@ function buildSchedule(
 // ─── Main Route ───────────────────────────────────────────────────────────────
 
 export async function POST(req: NextRequest) {
+  if (!UNH_ENABLED) return NextResponse.json({ error: "Not found" }, { status: 404 });
   const big = tooLarge(req, 1048576);
   if (big) return big;
   const limited = await rateLimit(req, "schedule");

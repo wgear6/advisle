@@ -219,6 +219,8 @@ export default function PathfinderPage() {
             </div>
 
             <div className="fade-up" style={{ background: colors.surface, borderRadius: radius.lg, border: `1px solid ${colors.border}`, boxShadow: shadow.md, padding: 24, animationDelay: "0.08s" }}>
+              <PrivacyNote />
+
               <div
                 onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
                 onDragLeave={() => setDragOver(false)}
@@ -260,8 +262,6 @@ export default function PathfinderPage() {
               >
                 {loading ? "Reading your audit…" : "Find my paths →"}
               </button>
-
-              <PrivacyNote />
 
               <p style={{ margin: "14px 0 0", fontSize: 12, color: colors.textFaint, textAlign: "center", lineHeight: 1.6 }}>
                 In myUVM: Degree Audit → run your audit → Save as PDF. Your audit file isn&rsquo;t stored.

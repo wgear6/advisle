@@ -1,3 +1,4 @@
+import { UNH_ENABLED } from "@/lib/schools";
 import { NextRequest, NextResponse } from "next/server";
 import redis from "@/lib/redis";
 
@@ -66,7 +67,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "No instructors" }, { status: 400 });
     }
 
-    const schoolId = school === "unh" ? UNH_SCHOOL_ID : UVM_SCHOOL_ID;
+    const schoolId = UNH_ENABLED && school === "unh" ? UNH_SCHOOL_ID : UVM_SCHOOL_ID;
 
     const ratings: Record<string, RMPRating | null> = {};
     await Promise.all(

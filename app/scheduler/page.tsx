@@ -800,6 +800,8 @@ export default function Home() {
               Open UVM Degree Audit →
             </a>
 
+            <PrivacyNote />
+
             <div
               onDrop={handleDrop}
               onDragOver={(e) => { e.preventDefault(); setDragOver(true); }}
@@ -850,7 +852,6 @@ export default function Home() {
             >
               {loading ? "Analyzing your degree audit…" : "Analyze Degree Audit →"}
             </button>
-            <PrivacyNote />
           </div>
         )}
 
