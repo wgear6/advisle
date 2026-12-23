@@ -61,3 +61,50 @@ a {
 .adv-fade:hover {
   opacity: 1 !important;
 }
+
+/* Scheduler on phones */
+@media (max-width: 600px) {
+  /* Step bar: labels sit under the circles so all three fit */
+  .adv-steps {
+    gap: 8px !important;
+    padding: 14px 12px !important;
+  }
+  .adv-step {
+    flex: 1;
+    flex-direction: column;
+    gap: 6px !important;
+    text-align: center;
+  }
+  .adv-step span {
+    font-size: 12px !important;
+  }
+  .adv-step-line {
+    display: none;
+  }
+  /* Remaining-course rows: code, credits and the remove button on top; title and category below */
+  .adv-course {
+    flex-wrap: wrap;
+    gap: 6px 10px !important;
+  }
+  .adv-course-code {
+    flex: 1;
+  }
+  .adv-course-title {
+    order: 1;
+    flex: 1 0 100% !important;
+  }
+  .adv-course-cat {
+    order: 2;
+  }
+  .adv-course-x {
+    padding: 6px 8px !important;
+  }
+  /* Results: action buttons go under the title and wrap */
+  .adv-result-head {
+    flex-direction: column;
+    gap: 14px;
+  }
+  .adv-result-actions {
+    flex-wrap: wrap;
+  }
+}

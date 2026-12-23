@@ -216,7 +216,7 @@ function downloadICS(schedule: GeneratedSchedule) {
 
 function Step({ n, label, active, done }: { n: number; label: string; active: boolean; done: boolean }) {
   return (
-    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+    <div className="adv-step" style={{ display: "flex", alignItems: "center", gap: 8 }}>
       <div style={{
         width: 28, height: 28, borderRadius: "50%",
         background: done ? "#059669" : active ? "#2563eb" : "#e5e7eb",
@@ -752,11 +752,11 @@ export default function Home() {
         
 
         {/* Steps */}
-        <div style={{ display: "flex", gap: 24, marginBottom: 32, padding: "16px 24px", background: "#fff", borderRadius: 14, border: "1px solid #e5e7eb", boxShadow: shadow.sm }}>
+        <div className="adv-steps" style={{ display: "flex", gap: 24, marginBottom: 32, padding: "16px 24px", background: "#fff", borderRadius: 14, border: "1px solid #e5e7eb", boxShadow: shadow.sm }}>
           <Step n={1} label="Upload Audit" active={step === 1} done={step > 1} />
-          <div style={{ width: 40, height: 1, background: "#e5e7eb", alignSelf: "center" }} />
+          <div className="adv-step-line" style={{ width: 40, height: 1, background: "#e5e7eb", alignSelf: "center" }} />
           <Step n={2} label="Block Times" active={step === 2} done={step > 2} />
-          <div style={{ width: 40, height: 1, background: "#e5e7eb", alignSelf: "center" }} />
+          <div className="adv-step-line" style={{ width: 40, height: 1, background: "#e5e7eb", alignSelf: "center" }} />
           <Step n={3} label="View Schedule" active={step === 3} done={false} />
         </div>
         {loading && (
@@ -870,14 +870,14 @@ export default function Home() {
               </p>
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 {audit.remaining_courses.map((c, i) => (
-                  <div key={i} style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 14px", background: "#f8fafc", borderRadius: 8, border: "1px solid #f1f5f9" }}>
-                    <span style={{ fontWeight: 700, color: "#1e3a5f", minWidth: 100, fontSize: 14 }}>{c.subject} {c.number}</span>
-                    <span style={{ flex: 1, fontSize: 14, color: "#1f2937" }}>{c.title}</span>
-                    <span style={{ fontSize: 12, padding: "2px 8px", borderRadius: 99, background: CATEGORY_COLORS[c.requirement_category] + "20", color: CATEGORY_COLORS[c.requirement_category], fontWeight: 600, whiteSpace: "nowrap" }}>
+                  <div key={i} className="adv-course" style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 14px", background: "#f8fafc", borderRadius: 8, border: "1px solid #f1f5f9" }}>
+                    <span className="adv-course-code" style={{ fontWeight: 700, color: "#1e3a5f", minWidth: 100, fontSize: 14 }}>{c.subject} {c.number}</span>
+                    <span className="adv-course-title" style={{ flex: 1, fontSize: 14, color: "#1f2937" }}>{c.title}</span>
+                    <span className="adv-course-cat" style={{ fontSize: 12, padding: "2px 8px", borderRadius: 99, background: CATEGORY_COLORS[c.requirement_category] + "20", color: CATEGORY_COLORS[c.requirement_category], fontWeight: 600, whiteSpace: "nowrap" }}>
                       {c.requirement_category}
                     </span>
                     <span style={{ fontSize: 13, color: "#6b7280", minWidth: 50, textAlign: "right" }}>{c.credits} cr</span>
-                    <button onClick={() => removeCourse(i)} title="Remove this course"
+                    <button onClick={() => removeCourse(i)} className="adv-course-x" title="Remove this course"
                       style={{ background: "none", border: "none", cursor: "pointer", color: "#9ca3af", fontSize: 18, padding: "0 2px", lineHeight: 1, flexShrink: 0 }}
                       onMouseEnter={e => (e.currentTarget.style.color = "#dc2626")}
                       onMouseLeave={e => (e.currentTarget.style.color = "#9ca3af")}>
@@ -1122,12 +1122,12 @@ export default function Home() {
         {step === 3 && schedule && (
           <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
             <div style={{ background: "#fff", borderRadius: 14, border: "1px solid #e5e7eb", boxShadow: shadow.sm, padding: 24 }}>
-              <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 20 }}>
+              <div className="adv-result-head" style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 20 }}>
                 <div>
                   <h2 style={{ margin: "0 0 4px", fontSize: 20, fontWeight: 700 }}>Your Recommended Schedule</h2>
                   <p style={{ margin: 0, fontSize: 14, color: "#6b7280" }}>{schedule.total_credits} credits · Spring 2027</p>
                 </div>
-                <div style={{ display: "flex", gap: 8 }}>
+                <div className="adv-result-actions" style={{ display: "flex", gap: 8 }}>
                   <button
                     onClick={() => downloadICS(schedule)}
                     className="adv-btn"
